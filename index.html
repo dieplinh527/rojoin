@@ -2,78 +2,73 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hp9o8iEskVKhet8gJIDYcrH+O9+SdbrL+AhkoTWYKzM='; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sZcIYZZhLhzmtt8jOv3snx1UgTApk6vWDKcJOLhWaCs='; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>RoJoin</title>
 <style>
 :root {
   --bg: #fff; --ink: #121212; --muted: #6b6b6b; --line: #d8d8d8;
-  --ok: #176b2c; --off: #a3261f;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #121212; --ink: #f1f1f1; --muted: #999; --line: #333;
-    --ok: #5fcf7a; --off: #ff6b63;
-  }
+  :root { --bg: #121212; --ink: #f1f1f1; --muted: #999; --line: #333; }
 }
 * { box-sizing: border-box; }
 body {
-  margin: 0; background: var(--bg); color: var(--ink);
+  margin: 0; min-height: 100dvh; padding: 1rem;
+  display: grid; place-items: center;
+  background: var(--bg); color: var(--ink);
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 16px; line-height: 1.5;
 }
-main { max-width: 300px; margin: 4rem auto 1rem; padding: 0 1rem; }
-h1 { font-size: 1.1rem; font-weight: 600; margin: 0 0 .5rem; }
-.status { margin: 0 0 1.25rem; color: var(--muted); font-size: .95rem; }
-.status.ok { color: var(--ok); }
-.status.off { color: var(--off); }
-input {
-  width: 100%; padding: .5rem .6rem; font-size: 1rem;
+main { width: min(360px, 100%); }
+h1 { font-size: 1.4rem; font-weight: 600; margin: 0; text-align: center; }
+.sub { margin: .25rem 0 1.5rem; color: var(--muted); text-align: center; }
+input, select {
+  width: 100%; padding: .6rem .7rem; font-size: 1rem;
   color: var(--ink); background: var(--bg);
   border: 1px solid var(--line); border-radius: 3px;
 }
+select { margin-top: .5rem; font-size: .95rem; }
 button {
-  width: 100%; padding: .55rem; margin-top: .5rem; font-size: .95rem;
+  width: 100%; padding: .65rem; margin-top: .5rem; font-size: .95rem;
   border-radius: 3px; cursor: pointer; border: 1px solid var(--ink);
 }
-.wake { background: var(--ink); color: var(--bg); }
-.check { background: transparent; color: var(--ink); }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-#rojoin-open {
-  position: fixed; right: 1rem; bottom: 1rem; width: auto;
-  margin: 0; padding: .45rem .9rem;
-  background: transparent; color: var(--ink);
-}
-#rojoin-panel {
-  position: fixed; right: 1rem; bottom: 4rem;
-  width: min(320px, calc(100vw - 2rem));
-  background: var(--bg); border: 1px solid var(--line);
-  border-radius: 3px; padding: 1rem;
-}
-#rojoin-panel h2 { font-size: 1rem; font-weight: 600; margin: 0 0 .5rem; }
-#rojoin-panel .hint { color: var(--muted); font-size: .85rem; margin: .5rem 0 0; }
-#rojoin-panel a { color: inherit; }
-#rojoin-status { color: var(--muted); font-size: .9rem; margin: .5rem 0 0; }
-#rojoin-join { background: var(--ink); color: var(--bg); }
+#rojoin-join { background: var(--ink); color: var(--bg); margin-top: .75rem; }
 #rojoin-clear, #rojoin-legacy { background: transparent; color: var(--ink); }
-#rojoin-panel select {
-  width: 100%; padding: .5rem .6rem; margin-top: .5rem; font-size: .95rem;
-  color: var(--ink); background: var(--bg);
-  border: 1px solid var(--line); border-radius: 3px;
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.row { display: flex; gap: .5rem; }
+.row button { flex: 1; background: transparent; color: var(--ink); }
+label { display: block; margin-top: .75rem; font-size: .9rem; color: var(--muted); }
+h2 { font-size: 1rem; font-weight: 600; margin: 1.5rem 0 .5rem; }
+.saved-row {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .5rem 0; border-top: 1px solid var(--line);
 }
-#rojoin-panel.standalone {
-  position: static; width: auto; max-width: 340px;
-  margin: 4rem auto 1rem; border: 0; padding: 0 1rem;
-}
+.saved-row .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.saved-row button { width: auto; margin: 0; padding: .35rem .8rem; background: transparent; color: var(--ink); }
+#rojoin-status { color: var(--muted); font-size: .9rem; margin: .75rem 0 0; text-align: center; }
+.hint { color: var(--muted); font-size: .85rem; margin: .5rem 0 0; text-align: center; }
 </style>
 </head>
 <body>
-<section id="rojoin-panel" class="standalone" aria-label="Join a Roblox private server">
-<h2>Join private server</h2>
+<main>
+<h1>RoJoin</h1>
+<p class="sub">Join a Roblox private server</p>
+<section id="rojoin-panel" aria-label="Join a Roblox private server">
 <input id="rojoin-link" type="text" autocomplete="off" autocapitalize="off"
   spellcheck="false" placeholder="Paste private server link"
   aria-label="Private server link">
+<div class="row">
+<button type="button" id="rojoin-paste">Paste</button>
+<button type="button" id="rojoin-save">Save</button>
+<button type="button" id="rojoin-clear">Clear</button>
+</div>
+<label for="rojoin-method">Launch method</label>
+<select id="rojoin-method">
+<option value="modern">Modern deep link</option>
+<option value="legacy">Legacy link form</option>
+</select>
 <div id="rojoin-target-row" hidden>
 <select id="rojoin-target" aria-label="Roblox app">
 <option value="auto">Auto (let Android choose)</option>
@@ -83,12 +78,14 @@ button {
 </div>
 <button type="button" id="rojoin-join">Join</button>
 <button type="button" id="rojoin-legacy" hidden>Did not open? Try legacy link form</button>
-<button type="button" id="rojoin-clear">Clear</button>
 <p id="rojoin-status" role="status"></p>
 <p class="hint" id="rojoin-platform"></p>
 <p class="hint">The link stays in this browser. It is converted here and
-never sent to this server or saved.</p>
+never sent anywhere. Saved servers stay on this device only.</p>
+<h2>Saved servers</h2>
+<div id="rojoin-saved"></div>
 </section>
+</main>
 <script>
 "use strict";
 // PARSER START
@@ -201,6 +198,8 @@ const platformEl = document.getElementById("rojoin-platform");
 const targetRow = document.getElementById("rojoin-target-row");
 const targetSelect = document.getElementById("rojoin-target");
 const legacyBtn = document.getElementById("rojoin-legacy");
+const methodSelect = document.getElementById("rojoin-method");
+const savedView = document.getElementById("rojoin-saved");
 
 const detected = detectPlatform(
   navigator.userAgent, navigator.platform || "", navigator.maxTouchPoints || 0);
@@ -229,15 +228,86 @@ document.getElementById("rojoin-clear").addEventListener("click", function () {
   roStatus.textContent = "";
   linkInput.focus();
 });
+function joinParsed(r) {
+  lastParsed = r;
+  const uri = methodSelect.value === "legacy" ? r.legacyUri : r.uri;
+  legacyBtn.hidden = methodSelect.value === "legacy" || r.legacyUri === r.uri;
+  roStatus.textContent = "Opening Roblox...";
+  window.location.href = launchUriFor(detected, uri, targetSelect.value);
+}
 function rojoinJoin() {
   const r = parseLink(linkInput.value);
   if (!r.ok) { roStatus.textContent = r.error; return; }
-  lastParsed = r;
   linkInput.value = "";
-  legacyBtn.hidden = r.legacyUri === r.uri;
-  roStatus.textContent = "Opening Roblox...";
-  window.location.href = launchUriFor(detected, r.uri, targetSelect.value);
+  joinParsed(r);
 }
+document.getElementById("rojoin-paste").addEventListener("click", async function () {
+  try {
+    linkInput.value = await navigator.clipboard.readText();
+    roStatus.textContent = linkInput.value ? "Pasted. Press Join." : "Clipboard is empty.";
+  } catch (e) {
+    roStatus.textContent = "Paste blocked by the browser. Long-press or Ctrl+V in the box.";
+    linkInput.focus();
+  }
+});
+function loadSaved() {
+  try { return JSON.parse(localStorage.getItem("rojoin-saved") || "[]"); }
+  catch (e) { return []; }
+}
+function storeSaved(list) {
+  localStorage.setItem("rojoin-saved", JSON.stringify(list));
+  renderSaved();
+}
+function renderSaved() {
+  savedView.textContent = "";
+  const list = loadSaved();
+  if (!list.length) {
+    const p = document.createElement("p");
+    p.className = "hint";
+    p.textContent = "No saved servers yet. Paste a link and press Save.";
+    savedView.appendChild(p);
+    return;
+  }
+  list.forEach(function (entry, i) {
+    const row = document.createElement("div");
+    row.className = "saved-row";
+    const name = document.createElement("span");
+    name.className = "name";
+    name.textContent = entry.name;
+    const join = document.createElement("button");
+    join.type = "button";
+    join.textContent = "Join";
+    join.addEventListener("click", function () {
+      const r = parseLink(entry.link);
+      if (!r.ok) { roStatus.textContent = r.error; return; }
+      joinParsed(r);
+    });
+    const del = document.createElement("button");
+    del.type = "button";
+    del.textContent = "Delete";
+    del.addEventListener("click", function () {
+      const cur = loadSaved();
+      cur.splice(i, 1);
+      storeSaved(cur);
+    });
+    row.appendChild(name);
+    row.appendChild(join);
+    row.appendChild(del);
+    savedView.appendChild(row);
+  });
+}
+document.getElementById("rojoin-save").addEventListener("click", function () {
+  const raw = linkInput.value.trim();
+  const r = parseLink(raw);
+  if (!r.ok) { roStatus.textContent = r.error; return; }
+  const name = prompt("Name for this server", "Private server");
+  if (!name) return;
+  const list = loadSaved().filter(function (e) { return e.link !== raw; });
+  list.unshift({ name: name, link: raw });
+  storeSaved(list);
+  roStatus.textContent = "Saved on this device.";
+});
+renderSaved();
 document.getElementById("rojoin-join").addEventListener("click", rojoinJoin);
 legacyBtn.addEventListener("click", function () {
   if (!lastParsed) return;
